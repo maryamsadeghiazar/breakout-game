@@ -6,3 +6,5 @@ bin/
 *.iml
 .DS_Store
 Thumbs.db
+
+highscore.txt

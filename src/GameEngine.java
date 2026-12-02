@@ -19,11 +19,19 @@ public class GameEngine {
     private int score;
     private int highScore;
     private int remainingBricks;
-    private final HighScoreStorage storage;
+    private final HighScoreStorage memoryStorage;
+    private final HighScoreStorage FileStorage;
+    private HighScoreStorage storage;
+    private String storageLabel;
+    private volatile boolean storageSwitchRequested;
+    private volatile boolean storageKeyDown;
 
-    public GameEngine(BreakoutCanvas view, HighScoreStorage storage) {
+    public GameEngine(BreakoutCanvas view, HighScoreStorage memoryStorage, HighScoreStorage fileStorage) {
         this.view = view;
-        this.storage = storage;
+        this.memoryStorage = memoryStorage;
+        this.FileStorage = fileStorage;
+        this.storage = memoryStorage;
+        this.storageLabel = Constants.STORAGE_MEMORY_LABEL;
         this.paddle = new Paddle();
         this.ball = new Ball();
         this.bricks = createBricks();
@@ -43,19 +51,24 @@ public class GameEngine {
             pauseKeyDown = true;
             pauseRequested = true;
         }
+        if (keyCode == KeyEvent.VK_S && !storageKeyDown) {
+            storageKeyDown = true;
+            storageSwitchRequested = true;
+        }
     }
 
     public void keyReleased(int keyCode) {
         if (keyCode == KeyEvent.VK_LEFT) leftPressed = false;
         if (keyCode == KeyEvent.VK_RIGHT) rightPressed = false;
         if (keyCode == KeyEvent.VK_P) pauseKeyDown = false;
+        if (keyCode == KeyEvent.VK_S) storageKeyDown = false;
     }
 
     public void run() {
         while (true) {
             update();
             view.draw(paddle, ball, bricks);
-            view.drawHud(lives, score, highScore);
+            view.drawHud(lives, score, highScore, storageLabel);
             view.drawMessage(state, score);
             waitForNextFrame();
         }
@@ -82,6 +95,7 @@ public class GameEngine {
             resetGame();
             return;
         }
+        handleStorageSwitchRequest();
         handlePauseRequest();
         switch (state) {
             case READY:
@@ -131,6 +145,19 @@ public class GameEngine {
             ball.launch();
             state = GameState.RUNNING;
         }
+    }
+
+    private void handleStorageSwitchRequest() {
+        if (!storageSwitchRequested) return;
+        storageSwitchRequested = false;
+        if (storage == memoryStorage) {
+            storage = FileStorage;
+            storageLabel = Constants.STORAGE_FILE_LABEL;
+        } else {
+            storage = memoryStorage;
+            storageLabel = Constants.STORAGE_MEMORY_LABEL;
+        }
+        highScore = storage.loadHighScore();
     }
 
     private void updateRunning() {

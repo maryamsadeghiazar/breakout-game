@@ -68,10 +68,10 @@ public class BreakoutCanvas {
         }
     }
 
-    public void drawHud(int lives, int score, int highScore) {
+    public void drawHud(int lives, int score, int highScore, String storageLabel) {
         livesLabel.setLabel("Lives: " + lives);
         scoreLabel.setLabel("Score: " + score);
-        highScoreLabel.setLabel("Best: " + highScore);
+        highScoreLabel.setLabel("Best (" + storageLabel + "): " + highScore);
 
         placeLabel(livesLabel, Constants.HUD_MARGIN);
         placeLabel(scoreLabel,

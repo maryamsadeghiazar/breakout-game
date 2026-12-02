@@ -57,6 +57,10 @@ public final class Constants {
     public static final int STRONG_BRICK_HITS = 2;
     public static final Color STRONG_BRICK_COLOR = new Color(176, 160, 190);
 
+    public static final String HIGH_SCORE_FILE = "highscore.txt";
+    public static final String STORAGE_MEMORY_LABEL = "Memory";
+    public static final String STORAGE_FILE_LABEL = "File";
+
     private Constants() {
     }
 
