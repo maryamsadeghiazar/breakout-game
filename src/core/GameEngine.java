@@ -89,7 +89,11 @@ public class GameEngine {
                 int y = Constants.BRICKS_TOP
                         + row * (Constants.BRICK_HEIGHT + Constants.BRICK_GAP);
                 int maxHits = (row < Constants.STRONG_BRICK_ROWS) ? Constants.STRONG_BRICK_HITS : 1;
-                list.add(new Brick(x, y, maxHits));
+                if (maxHits > 1) {
+                    list.add(new MultiHitBrick(x, y, row, col, maxHits));
+                } else {
+                    list.add(new BasicBrick(x, y, row, col));
+                }
             }
         }
         return list;
@@ -204,7 +208,7 @@ public class GameEngine {
             if (ball.hitsBrick(brick)) {
                 ball.bounceOffBrick(brick);
                 if (brick.hit()) {
-                    score += Constants.BRICK_POINTS;
+                    score += brick.getBaseScore();
                     remainingBricks--;
                 }
                 return;
