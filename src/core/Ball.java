@@ -1,3 +1,5 @@
+package core;
+
 import acm.util.RandomGenerator;
 
 public class Ball {

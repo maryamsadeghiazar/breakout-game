@@ -1,3 +1,5 @@
+package core;
+
 import java.awt.Color;
 
 public final class Constants {

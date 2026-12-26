@@ -1,3 +1,11 @@
+package ui;
+
+import core.Ball;
+import core.Brick;
+import core.Constants;
+import core.Paddle;
+import state.GameState;
+
 import acm.graphics.GCanvas;
 import acm.graphics.GLabel;
 import acm.graphics.GOval;

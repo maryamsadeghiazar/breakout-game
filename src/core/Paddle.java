@@ -1,3 +1,5 @@
+package core;
+
 public class Paddle {
     
     private static final int MIN_X = 0;

@@ -1,3 +1,9 @@
+package core;
+
+import io.HighScoreStorage;
+import state.GameState;
+import ui.BreakoutCanvas;
+
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;

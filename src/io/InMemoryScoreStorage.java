@@ -1,3 +1,5 @@
+package io;
+
 public class InMemoryScoreStorage implements HighScoreStorage {
 
     private int highScore;

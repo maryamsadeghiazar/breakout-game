@@ -1,3 +1,10 @@
+package ui;
+
+import core.Constants;
+import core.GameEngine;
+import io.FileScoreStorage;
+import io.InMemoryScoreStorage;
+
 import acm.program.GraphicsProgram;
 import java.awt.event.KeyEvent;
 
